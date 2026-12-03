@@ -29,17 +29,18 @@ const SearchBar = () => {
   return (
     <SearchContainer>
       <Input
+        className="mc-field"
         type="text"
         placeholder="Search tasks..."
         value={searchTerm}
         onChange={(e) => setSearchTerm(e.target.value)}
       />
-      <Select value={filter} onChange={(e) => setFilter(e.target.value)}>
+      <Select className="mc-field" value={filter} onChange={(e) => setFilter(e.target.value)}>
         <option value="uncompleted">Ongoing</option>
         <option value="completed">Done</option>
         <option value="all">All</option>
       </Select>
-      <Select value={sortBy} onChange={(e) => setSort(e.target.value)}>
+      <Select className="mc-field" value={sortBy} onChange={(e) => setSort(e.target.value)}>
         <option value="dateDesc">Newest</option>
         <option value="dateAsc">Oldest</option>
       </Select>

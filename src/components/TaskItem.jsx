@@ -30,7 +30,6 @@ const Button = styled.button`
   padding: 5px 10px;
   border: none;
   border-radius: 4px;
-  cursor: pointer;
   margin-right: 5px;
 `;
 
@@ -67,7 +66,6 @@ const CheckBox = styled.span`
   text-align: center;
   line-height: 20px;
   margin-right: 5px;
-  cursor: pointer;
   user-select: none;
   color: ${props => props.completed ? 'green' : 'transparent'};
   :hover {
@@ -91,6 +89,7 @@ const TaskItem = ({task}) => {
       <CreatedAt>{new Date(task.createdAt).toLocaleString()}</CreatedAt>
       {isEditing ? (
         <EditInput
+          className="mc-field"
           value={editedTitle}
           onChange={(e) => setEditedTitle(e.target.value)}
           placeholder="Task Title"
@@ -102,6 +101,7 @@ const TaskItem = ({task}) => {
       )}
       {isEditing ? (
         <EditArea
+          className="mc-field"
           value={editedContent}
           onChange={(e) => setEditedContent(e.target.value)}
           placeholder="Task Content"
@@ -115,12 +115,12 @@ const TaskItem = ({task}) => {
             ✔
           </CheckBox>
           {isEditing ? (
-            <Button onClick={handleEdit}>Save</Button>
+            <Button className="mc-button" onClick={handleEdit}>Save</Button>
           ) : (
-            <Button onClick={() => setIsEditing(true)}>Edit</Button>
+            <Button className="mc-button" onClick={() => setIsEditing(true)}>Edit</Button>
           )}
         </div>
-        <Button onClick={() => deleteTask(task.id)}>Delete</Button>
+        <Button className="mc-button" onClick={() => deleteTask(task.id)}>Delete</Button>
       </TaskActions>
     </TaskItemContainer>
   );

@@ -38,7 +38,6 @@ const Button = styled.button`
   color: white;
   border: none;
   border-radius: 4px;
-  cursor: pointer;
 
   &:hover {
     background-color: #0056b3;
@@ -62,6 +61,7 @@ const TaskForm = () => {
   return (
     <Form onSubmit={handleSubmit}>
       <Input
+        className="mc-field"
         type="text"
         placeholder="Task Title"
         value={title}
@@ -69,12 +69,13 @@ const TaskForm = () => {
         required
       />
       <TextArea
+        className="mc-field"
         placeholder="Task Content"
         value={content}
         onChange={(e) => setContent(e.target.value)}
         required
       />
-      <Button type="submit">Add Task</Button>
+      <Button className="mc-button" type="submit">Add Task</Button>
     </Form>
   );
 };
